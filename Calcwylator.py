@@ -32,10 +32,19 @@ def license():
     along with this program. If not, see <http://www.gnu.org/licenses/>.""")
 
 #Maths functions
-def evaluate():
-    res.configure(text="Answer: " + str(eval(entry.get())))
-    ans = float(eval(entry.get()))
-    print(ans)
+last_answer = None
+
+def evaluate(event=None):
+    global last_answer
+    value = eval(entry.get())
+    res.configure(text="Answer: " + str(value))
+    answer = float(value)
+    last_answer = answer
+    print(answer)
+
+def insert_answer():
+    if last_answer is not None:
+        entry.insert(INSERT, str(last_answer))
 
 #Entry key functions
 def zero():
@@ -118,7 +127,7 @@ Button(text='*', command=times).grid(row=3, column=3, ipadx=20)
 Button(text='/', command=divide).grid(row=4, column=3, ipadx=20)
 Button(text='(', command=openbrack).grid(row=1, column=4, ipadx=20)
 Button(text=')', command=closebrack).grid(row=2, column=4, ipadx=20)
-#Button(text='ans', command=ans).grid(row=3, column=4, ipadx=20)
+Button(text='Ans', command=insert_answer).grid(row=3, column=4, ipadx=20)
 Button(text='C', command=clear).grid(row=4, column=4, ipadx=20)
 
 w.mainloop()
